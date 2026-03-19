@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackAI Interactive Mockups</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: #F8F9FA; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #4A90E2 0%, #667eea 50%, #764ba2 100%);
+      color: white;
+      padding: 80px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .hero h1 span { color: #FFD700; }
+    .hero p {
+      font-size: 20px;
+      opacity: 0.9;
+      max-width: 640px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 48px;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .number {
+      display: block;
+      font-size: 32px;
+      font-weight: 800;
+      color: #FFD700;
+      line-height: 1;
+    }
+    .hero-stat .label {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-btn {
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .hero-btn-primary {
+      background: white;
+      color: #4A90E2;
+    }
+    .hero-btn-primary:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .hero-btn-secondary {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .hero-btn-secondary:hover {
+      background: rgba(255,255,255,0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Section */
+    .section { padding: 60px 32px; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      font-size: 16px;
+      color: var(--text-light);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      display: inline-block;
+      background: rgba(74,144,226,0.1);
+      color: var(--primary-blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* Mockup grid */
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .mockup-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .mockup-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--card-color-start, #4A90E2), var(--card-color-end, #764ba2));
+    }
+    .mockup-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      border-color: rgba(74,144,226,0.2);
+    }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+      background: var(--icon-bg, rgba(74,144,226,0.1));
+    }
+    .card-type-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: var(--badge-bg, rgba(74,144,226,0.1));
+      color: var(--badge-color, #4A90E2);
+      margin-bottom: 10px;
+    }
+    .mockup-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .mockup-card p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+    .view-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-blue);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: rgba(74,144,226,0.08);
+      transition: all 0.2s;
+      width: fit-content;
+    }
+    .view-link:hover {
+      background: rgba(74,144,226,0.15);
+      gap: 12px;
+    }
+    .view-link-arrow { font-size: 16px; transition: transform 0.2s; }
+    .view-link:hover .view-link-arrow { transform: translateX(4px); }
+
+    /* Feature strip */
+    .feature-strip {
+      background: white;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 32px;
+    }
+    .feature-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+    .feature-item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(74,144,226,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a2e;
+      color: rgba(255,255,255,0.7);
+      padding: 48px 32px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand h2 {
+      color: white;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .footer-brand p { font-size: 14px; line-height: 1.7; }
+    .footer-col h3 {
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom a {
+      color: #4A90E2;
+      text-decoration: none;
+    }
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .github-link:hover { background: rgba(255,255,255,0.2); }
+
+    @media (max-width: 900px) {
+      .mockup-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 36px; }
+      .hero-stats { gap: 28px; }
+    }
+    @media (max-width: 600px) {
+      .mockup-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .hero-stats { gap: 20px; }
+      .hero-stat .number { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">🛰️ TrackAI</a>
+    <ul class="nav-links">
+      <li><a href="#mobile">Mobile</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="https://github.com/jprime81/trackai-mockups" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-content fade-in">
+      <span class="hero-badge">✦ Interactive Design Mockups</span>
+      <h1>Track<span>AI</span><br>Interactive Mockups</h1>
+      <p>Explore AI-powered location tracking screens, system architecture diagrams, and a complete design system — all as interactive HTML prototypes.</p>
+      <div class="hero-buttons">
+        <a href="#mobile" class="hero-btn hero-btn-primary">🗺️ Explore Mockups</a>
+        <a href="architecture.html" class="hero-btn hero-btn-secondary">☁️ View Architecture</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="number">9</span><span class="label">Mockup Pages</span></div>
+        <div class="hero-stat"><span class="number">14</span><span class="label">Components</span></div>
+        <div class="hero-stat"><span class="number">&lt;500ms</span><span class="label">Target Latency</span></div>
+        <div class="hero-stat"><span class="number">AWS</span><span class="label">Powered</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Feature strip -->
+  <div class="feature-strip">
+    <div class="feature-strip-inner">
+      <div class="feature-item">
+        <div class="feature-item-icon">📱</div>
+        Pure HTML/CSS — No JS required
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">🎨</div>
+        Professional design system
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">☁️</div>
+        AWS architecture diagrams
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">📐</div>
+        Responsive layouts
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">✨</div>
+        CSS animations included
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Mockups -->
+  <main>
+    <section class="section" id="mobile">
+      <div class="section-header">
+        <span class="section-tag">📱 Mobile</span>
+        <h2>Mobile App Screens</h2>
+        <p>iPhone-framed interactive screens showing the core TrackAI mobile experience.</p>
+      </div>
+      <div class="mockup-grid">
+
+        <!-- Home -->
+        <article class="mockup-card" style="--card-color-start:#4A90E2;--card-color-end:#667eea;">
+          <div class="card-icon" style="--icon-bg:rgba(74,144,226,0.1);">🗺️</div>
+          <span class="card-type-badge" style="--badge-bg:rgba(74,144,226,0.1);--badge-color:#4A90E2;">Mobile Screen</span>
+          <h3>Home — Live Tracking</h3>
+          <p>Active journey dashboard with real-time map, AI-powered ETA predictions, family member status, and one-tap SOS.</p>
+          <a href="mobile-home.html" class="view-link">View Mockup <span class="view-link-arrow">→</span></a>
+        </article>
+
+        <!-- Emergency -->
+        <article class="mockup-card" style="--card-color-start:#E74C3C;--card-color-end:#c0392b;">
+          <div class="card-icon" style="--icon-bg:rgba(231,76,60,0.1);">🚨</div>
+          <span class="card-type-badge" style="--badge-bg:rgba(231,76,60,0.1);--badge-color:#E74C3C;">Mobile Screen</span>
+          <h3>Emergency SOS</h3>
+          <p>Full emergency activation flow with GPS broadcast, pulsing SOS button, auto-contact timer, and status confirmation.</p>
+          <a href="mobile-emergency.html" class="view-link">View Mockup <span class="view-link-arrow">→</span></a>
+        </article>
+
+        <!-- Family -->
+        <article class="mockup-card" style="--card-color-start:#27AE60;--card-color-end:#2ecc71;">
+          <div class="card-icon" style="--icon-bg:rgba(39,174,96,0.1);">👨‍👩‍👧</div>
+          <span class="card-type-badge" style="--badge-bg:rgba(39,174,96,0.1);--badge-color:#27AE60;">Mobile Screen</span>
+          <h3>Family Dashboard</h3>
+          <p>Monitor all family members on a single screen — live locations, activity status, AI insights, and quick-contact buttons.</p>
+          <a href="mobile-family.html" class="view-link">View Mockup <span class="view-link-arrow">→</span></a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section" id="architecture" style="padding-top:0;">
+      <div class="section-header">
+        <span class="section-tag">☁️ Architecture</span>
+        <h2>AWS Architecture & Data Flow</h2>
+        <p>Detailed technical diagrams showing how TrackAI is built on AWS cloud infrastructure.</p>
+      </div>
+      <div class="mockup-grid">
+
+        <article class="mockup-card" style="--card-color-start:#F39C12;--card-color-end:#e67e22;">
+          <div class="card-icon" style="--icon-bg:rgba(243,156,18,0.1);">☁️</div>
+          <span class="card-type-badge" style="--badge-bg:rgba(243,156,18,0.1);--badge-color:#e67e22;">Architecture</span>
+          <h3>AWS Architecture</h3>
+          <p>8-layer cloud architecture: API Gateway, Kinesis, Lambda, SageMaker, DynamoDB, EventBridge, SNS and more.</p>
+          <a href="architecture.html" class="view-link">View Diagram <span class="view-link-arrow">→</span></a>
+        </article>
+
+        <article class="mockup-card" style="--card-color-start:#3498DB;--card-color-end:#2980b9;">
+          <div class="card-icon" style="--icon-bg:rgba(52,152,219,0.1);">⚡</div>
+          <span class="card-type-badge" style="--badge-bg:rgba(52,152,219,0.1);--badge-color:#2980b9;">Data Flow</span>
+          <h3>Real-Time Data Flow</h3>
+          <p>End-to-end latency timeline from GPS capture through stream ingestion, Lambda processing, to family notification in under 500ms.</p>
+          <a href="data-flow.html" class="view-link">View Diagram <span class="view-link-arrow">→</span></a>
+        </article>
+
+        <article class="mockup-card" style="--card-color-start:#7B68EE;--card-color-end:#6c5ce7;">
+          <div class="card-icon" style="--icon-bg:rgba(123,104,238,0.1);">🔲</div>
+          <span class="card-type-badge" style="--badge-bg:rgba(123,104,238,0.1);--badge-color:#7B68EE;">Components</span>
+          <h3>System Components</h3>
+          <p>14 component cards with specifications — from React Native mobile client to CloudFront CDN and QuickSight analytics.</p>
+          <a href="component-diagram.html" class="view-link">View Diagram <span class="view-link-arrow">→</span></a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Use Case + Design -->
+    <section class="section" id="design" style="padding-top:0;">
+      <div class="section-header">
+        <span class="section-tag">🎯 Use Case & Design</span>
+        <h2>Use Cases & Design System</h2>
+        <p>Scenario walkthrough and the complete visual design language powering TrackAI.</p>
+      </div>
+      <div class="mockup-grid">
+
+        <article class="mockup-card" style="--card-color-start:#27AE60;--card-color-end:#16a085;">
+          <div class="card-icon" style="--icon-bg:rgba(39,174,96,0.1);">🏔️</div>
+          <span class="card-type-badge" style="--badge-bg:rgba(39,174,96,0.1);--badge-color:#27AE60;">Use Case</span>
+          <h3>Hiking with Signal Loss</h3>
+          <p>Step-by-step scenario: journey start, regular tracking, weak signal, full signal loss with local caching, and data restoration.</p>
+          <a href="use-case-hiking.html" class="view-link">View Use Case <span class="view-link-arrow">→</span></a>
+        </article>
+
+        <article class="mockup-card" style="--card-color-start:#E91E63;--card-color-end:#c2185b;">
+          <div class="card-icon" style="--icon-bg:rgba(233,30,99,0.1);">🎨</div>
+          <span class="card-type-badge" style="--badge-bg:rgba(233,30,99,0.1);--badge-color:#E91E63;">Design System</span>
+          <h3>Design System</h3>
+          <p>Full design language: color palette, typography scale, button variants, cards, progress bars, status indicators, and mobile components.</p>
+          <a href="design-system.html" class="view-link">View Design System <span class="view-link-arrow">→</span></a>
+        </article>
+
+        <!-- Placeholder card -->
+        <article class="mockup-card" style="--card-color-start:#95a5a6;--card-color-end:#7f8c8d; opacity:0.6;">
+          <div class="card-icon" style="--icon-bg:rgba(149,165,166,0.1);">🔜</div>
+          <span class="card-type-badge" style="--badge-bg:rgba(149,165,166,0.1);--badge-color:#7f8c8d;">Coming Soon</span>
+          <h3>Admin Dashboard</h3>
+          <p>Web-based admin panel for fleet managers — aggregate location data, alerts overview, user management, and analytics.</p>
+          <span style="display:inline-flex;align-items:center;gap:8px;color:#95a5a6;font-size:14px;font-weight:600;padding:10px 20px;border-radius:8px;background:rgba(149,165,166,0.08);">Coming Soon</span>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h2>🛰️ TrackAI</h2>
+        <p>AI-powered location tracking platform built on AWS. These mockups demonstrate the user experience and technical architecture of a modern family safety application.</p>
+        <br>
+        <a href="https://github.com/jprime81/trackai-mockups" target="_blank" rel="noopener" class="github-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+      <div class="footer-col">
+        <h3>Mockups</h3>
+        <ul>
+          <li><a href="mobile-home.html">Home Screen</a></li>
+          <li><a href="mobile-emergency.html">Emergency SOS</a></li>
+          <li><a href="mobile-family.html">Family Dashboard</a></li>
+          <li><a href="use-case-hiking.html">Hiking Use Case</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Technical</h3>
+        <ul>
+          <li><a href="architecture.html">AWS Architecture</a></li>
+          <li><a href="data-flow.html">Data Flow</a></li>
+          <li><a href="component-diagram.html">Components</a></li>
+          <li><a href="design-system.html">Design System</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 TrackAI Mockups. Built with pure HTML &amp; CSS.</span>
+      <a href="https://github.com/jprime81/trackai-mockups" target="_blank" rel="noopener">github.com/jprime81/trackai-mockups</a>
+    </div>
+  </footer>
+
+</body>
+</html>

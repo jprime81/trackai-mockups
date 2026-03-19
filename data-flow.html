@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackAI – Real-Time Data Flow</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: var(--bg-gray); }
+
+    .top-bar {
+      background: white;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-header {
+      background: linear-gradient(135deg, #1a252f 0%, #2c3e50 60%, #1a5276 100%);
+      color: white;
+      padding: 48px 32px 40px;
+      text-align: center;
+    }
+    .flow-header h1 { font-size: 34px; font-weight: 800; margin-bottom: 10px; }
+    .flow-header p  { font-size: 15px; opacity: 0.8; max-width: 620px; margin: 0 auto; }
+    .flow-badge {
+      display: inline-block;
+      background: rgba(52,152,219,0.25);
+      border: 1px solid rgba(52,152,219,0.5);
+      color: #7ec8e3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .flow-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+
+    /* ---- Timeline strip ---- */
+    .timeline-section {
+      background: white;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+      overflow-x: auto;
+    }
+    .timeline-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .latency-badge {
+      background: #E8F5E9;
+      color: #2E7D32;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      border: 1px solid #4CAF50;
+    }
+
+    .timeline-track {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      min-width: 700px;
+    }
+    .tl-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .tl-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--step-color, #4A90E2), var(--next-color, #4A90E2));
+      z-index: 0;
+    }
+    .tl-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--step-color, #4A90E2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      margin-bottom: 12px;
+    }
+    .tl-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2C3E50;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .tl-desc {
+      font-size: 10px;
+      color: #7F8C8D;
+      text-align: center;
+      max-width: 110px;
+      line-height: 1.4;
+    }
+    .tl-time {
+      display: inline-block;
+      background: var(--step-color, #4A90E2);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
+    /* performance callout */
+    .perf-callout {
+      background: linear-gradient(135deg, #1a3c5e 0%, #1a5276 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 24px 32px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .perf-main { font-size: 22px; font-weight: 800; }
+    .perf-main span { color: #FFD700; font-size: 36px; }
+    .perf-sub { font-size: 14px; opacity: 0.8; margin-top: 4px; }
+    .perf-metrics { display: flex; gap: 32px; flex-wrap: wrap; }
+    .perf-metric { text-align: center; }
+    .perf-metric .val { display: block; font-size: 24px; font-weight: 800; color: #FFD700; }
+    .perf-metric .lbl { font-size: 12px; opacity: 0.75; }
+
+    /* bottom grid of service panels */
+    .panels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .panel-card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--panel-color, #4A90E2);
+    }
+    .panel-icon { font-size: 28px; margin-bottom: 10px; }
+    .panel-title { font-size: 14px; font-weight: 700; color: #2C3E50; margin-bottom: 12px; }
+    .panel-services { display: flex; flex-direction: column; gap: 6px; }
+    .panel-svc {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #555;
+      padding: 6px 10px;
+      background: #F8F9FA;
+      border-radius: 8px;
+    }
+    .panel-svc::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--panel-color, #4A90E2);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .panels-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .panels-grid { grid-template-columns: 1fr; }
+      .flow-content { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← Back to Home</a>
+    <span style="font-size:13px;color:#7F8C8D;">TrackAI Real-Time Data Flow</span>
+  </div>
+
+  <header class="flow-header">
+    <div class="flow-badge">⚡ Real-Time Pipeline</div>
+    <h1>Real-Time Data Flow</h1>
+    <p>End-to-end pipeline from GPS capture on device through stream processing, AI enrichment, and family notification — all under 500ms.</p>
+  </header>
+
+  <main>
+    <div class="flow-content">
+
+      <!-- Timeline -->
+      <div class="timeline-section">
+        <div class="timeline-title">
+          <span>📡 Location Update Pipeline</span>
+          <span class="latency-badge">✓ Total &lt; 500ms</span>
+        </div>
+
+        <div class="timeline-track">
+
+          <div class="tl-step" style="--step-color:#4A90E2;">
+            <div class="tl-circle">📱</div>
+            <div class="tl-label">Mobile Device</div>
+            <div class="tl-desc">GPS location captured, packaged as JSON event</div>
+            <span class="tl-time">0ms</span>
+          </div>
+
+          <div class="tl-step" style="--step-color:#FF9800;">
+            <div class="tl-circle">🔐</div>
+            <div class="tl-label">API Gateway</div>
+            <div class="tl-desc">Authentication, TLS termination, WAF inspection</div>
+            <span class="tl-time">50ms</span>
+          </div>
+
+          <div class="tl-step" style="--step-color:#2196F3;">
+            <div class="tl-circle">📊</div>
+            <div class="tl-label">Kinesis</div>
+            <div class="tl-desc">Stream ingestion, shard partitioning, durability</div>
+            <span class="tl-time">150ms</span>
+          </div>
+
+          <div class="tl-step" style="--step-color:#F44336;">
+            <div class="tl-circle">⚡</div>
+            <div class="tl-label">Lambda Processing</div>
+            <div class="tl-desc">3 parallel functions: locate, detect, enrich</div>
+            <span class="tl-time">300ms</span>
+          </div>
+
+          <div class="tl-step" style="--step-color:#00BCD4;">
+            <div class="tl-circle">🔀</div>
+            <div class="tl-label">EventBridge</div>
+            <div class="tl-desc">Event routing, rules evaluation, fanout</div>
+            <span class="tl-time">450ms</span>
+          </div>
+
+          <div class="tl-step" style="--step-color:#E91E63;">
+            <div class="tl-circle">🔔</div>
+            <div class="tl-label">Notifications</div>
+            <div class="tl-desc">Push, SMS, email to family members</div>
+            <span class="tl-time">&lt;500ms</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Performance callout -->
+      <div class="perf-callout">
+        <div>
+          <div class="perf-main">Total Latency <span>&lt;500ms</span></div>
+          <div class="perf-sub">From GPS capture to family notification — globally</div>
+        </div>
+        <div class="perf-metrics">
+          <div class="perf-metric">
+            <span class="val">10k</span>
+            <span class="lbl">Events/sec</span>
+          </div>
+          <div class="perf-metric">
+            <span class="val">99.9%</span>
+            <span class="lbl">Uptime SLA</span>
+          </div>
+          <div class="perf-metric">
+            <span class="val">3</span>
+            <span class="lbl">Parallel Lambdas</span>
+          </div>
+          <div class="perf-metric">
+            <span class="val">0</span>
+            <span class="lbl">Servers to manage</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service panels -->
+      <div class="panels-grid">
+
+        <div class="panel-card" style="--panel-color:#4CAF50;">
+          <div class="panel-icon">💾</div>
+          <div class="panel-title">Data Storage</div>
+          <div class="panel-services">
+            <div class="panel-svc">DynamoDB — user profiles & state</div>
+            <div class="panel-svc">S3 — raw location history archive</div>
+            <div class="panel-svc">Timestream — time-series metrics</div>
+            <div class="panel-svc">ElastiCache — hot data caching</div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="--panel-color:#9C27B0;">
+          <div class="panel-icon">🤖</div>
+          <div class="panel-title">AI / ML Processing</div>
+          <div class="panel-services">
+            <div class="panel-svc">SageMaker — ETA & route models</div>
+            <div class="panel-svc">Bedrock — natural language insights</div>
+            <div class="panel-svc">Location Service — geocoding & maps</div>
+            <div class="panel-svc">Anomaly detection — deviation alerts</div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="--panel-color:#E91E63;">
+          <div class="panel-icon">🔔</div>
+          <div class="panel-title">Notification Channels</div>
+          <div class="panel-services">
+            <div class="panel-svc">SNS — push notifications</div>
+            <div class="panel-svc">Pinpoint — SMS messages</div>
+            <div class="panel-svc">SES — email alerts</div>
+            <div class="panel-svc">AppSync — WebSocket real-time</div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="--panel-color:#E74C3C;">
+          <div class="panel-icon">🔒</div>
+          <div class="panel-title">Security &amp; Monitoring</div>
+          <div class="panel-services">
+            <div class="panel-svc">KMS — encryption at rest</div>
+            <div class="panel-svc">GuardDuty — threat detection</div>
+            <div class="panel-svc">CloudWatch — metrics &amp; alarms</div>
+            <div class="panel-svc">X-Ray — distributed tracing</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>TrackAI Mockups · <a href="https://github.com/jprime81/trackai-mockups" target="_blank" rel="noopener">GitHub</a> · <a href="index.html">← All Mockups</a></p>
+  </footer>
+
+</body>
+</html>

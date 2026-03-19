@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackAI – AWS Architecture</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: var(--bg-gray); }
+
+    /* top nav */
+    .top-bar {
+      background: white;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    /* header */
+    .arch-header {
+      background: linear-gradient(135deg, #1a252f 0%, #2c3e50 60%, #1a5276 100%);
+      color: white;
+      padding: 48px 32px 40px;
+      text-align: center;
+    }
+    .arch-header h1 { font-size: 34px; font-weight: 800; margin-bottom: 10px; }
+    .arch-header p  { font-size: 15px; opacity: 0.8; max-width: 620px; margin: 0 auto; }
+    .arch-badge {
+      display: inline-block;
+      background: rgba(255,153,0,0.2);
+      border: 1px solid rgba(255,153,0,0.5);
+      color: #FF9900;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    /* content wrapper */
+    .arch-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+
+    /* main + side layout */
+    .arch-layout {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 24px;
+      align-items: start;
+    }
+    .arch-main {}
+    .arch-side { display: flex; flex-direction: column; gap: 16px; }
+
+    /* layer cards */
+    .layer-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      position: relative;
+    }
+    .layer-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .layer-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--layer-color, #4A90E2);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .svc-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+    /* orange (default AWS) */
+    .svc-badge        { background:#FFF3E0; border-color:#FF9800; color:#E65100; }
+    .svc-badge.blue   { background:#E3F2FD; border-color:#2196F3; color:#1565C0; }
+    .svc-badge.purple { background:#F3E5F5; border-color:#9C27B0; color:#6A1B9A; }
+    .svc-badge.green  { background:#E8F5E9; border-color:#4CAF50; color:#2E7D32; }
+    .svc-badge.red    { background:#FFEBEE; border-color:#F44336; color:#C62828; }
+    .svc-badge.teal   { background:#E0F2F1; border-color:#009688; color:#00695C; }
+    .svc-badge.gray   { background:#F5F5F5; border-color:#9E9E9E; color:#424242; }
+
+    /* arrow between layers */
+    .layer-arrow {
+      text-align: center;
+      color: #B0BEC5;
+      font-size: 18px;
+      margin: 2px 0;
+      line-height: 1;
+    }
+
+    /* side panel cards */
+    .side-card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .side-card h3 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .side-badge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-badge {
+      background: #F8F9FA;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2C3E50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .side-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* legend */
+    .legend {
+      background: white;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-top: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .legend h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2C3E50;
+      margin-bottom: 14px;
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #2C3E50;
+    }
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+
+    /* highlights callout */
+    .highlights {
+      background: linear-gradient(135deg, #1a252f, #2c3e50);
+      color: white;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .highlights h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+    .highlight-list { display: flex; flex-wrap: wrap; gap: 12px; }
+    .highlight-item {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .arch-layout { grid-template-columns: 1fr; }
+      .arch-side { flex-direction: row; flex-wrap: wrap; }
+      .side-card { flex: 1; min-width: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- top nav -->
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← Back to Home</a>
+    <span style="font-size:13px;color:#7F8C8D;">TrackAI AWS Architecture</span>
+  </div>
+
+  <!-- header -->
+  <header class="arch-header">
+    <div class="arch-badge">☁️ AWS Cloud Architecture</div>
+    <h1>AWS Architecture Diagram</h1>
+    <p>Complete cloud infrastructure powering TrackAI's real-time location tracking, AI/ML processing, and family notifications.</p>
+  </header>
+
+  <main>
+    <div class="arch-content">
+      <div class="arch-layout">
+
+        <!-- ---- MAIN COLUMN (layers) ---- -->
+        <div class="arch-main">
+
+          <!-- Layer 1: Mobile -->
+          <div class="layer-card" style="border-top: 3px solid #4A90E2;">
+            <div class="layer-title">
+              <div class="layer-num" style="--layer-color:#4A90E2;">1</div>
+              📱 Mobile Apps
+            </div>
+            <div class="badges-wrap">
+              <span class="svc-badge blue">React Native iOS</span>
+              <span class="svc-badge blue">React Native Android</span>
+              <span class="svc-badge gray">Offline Cache</span>
+              <span class="svc-badge gray">GPS 15s Interval</span>
+            </div>
+          </div>
+          <div class="layer-arrow">↓</div>
+
+          <!-- Layer 2: API -->
+          <div class="layer-card" style="border-top: 3px solid #FF9800;">
+            <div class="layer-title">
+              <div class="layer-num" style="background:#FF9800;">2</div>
+              🌐 API Layer
+            </div>
+            <div class="badges-wrap">
+              <span class="svc-badge">API Gateway</span>
+              <span class="svc-badge">AppSync GraphQL</span>
+              <span class="svc-badge">Cognito Auth</span>
+              <span class="svc-badge gray">WAF Protection</span>
+            </div>
+          </div>
+          <div class="layer-arrow">↓</div>
+
+          <!-- Layer 3: Data Ingestion -->
+          <div class="layer-card" style="border-top: 3px solid #2196F3;">
+            <div class="layer-title">
+              <div class="layer-num" style="background:#2196F3;">3</div>
+              📊 Data Ingestion
+            </div>
+            <div class="badges-wrap">
+              <span class="svc-badge blue">Kinesis Data Streams</span>
+              <span class="svc-badge blue">Kinesis Firehose</span>
+              <span class="svc-badge gray">10k events/sec</span>
+            </div>
+          </div>
+          <div class="layer-arrow">↓</div>
+
+          <!-- Layer 4: Processing -->
+          <div class="layer-card" style="border-top: 3px solid #FF5722;">
+            <div class="layer-title">
+              <div class="layer-num" style="background:#FF5722;">4</div>
+              ⚡ Processing (Parallel)
+            </div>
+            <div class="badges-wrap">
+              <span class="svc-badge red">λ Location Processor</span>
+              <span class="svc-badge red">λ Emergency Detector</span>
+              <span class="svc-badge red">λ AI Enrichment</span>
+              <span class="svc-badge gray">Auto-scaling</span>
+              <span class="svc-badge gray">&lt;100ms execution</span>
+            </div>
+          </div>
+          <div class="layer-arrow">↓</div>
+
+          <!-- Layer 5: AI/ML -->
+          <div class="layer-card" style="border-top: 3px solid #9C27B0;">
+            <div class="layer-title">
+              <div class="layer-num" style="background:#9C27B0;">5</div>
+              🤖 AI / ML
+            </div>
+            <div class="badges-wrap">
+              <span class="svc-badge purple">SageMaker</span>
+              <span class="svc-badge purple">Amazon Bedrock</span>
+              <span class="svc-badge purple">Amazon Location Service</span>
+              <span class="svc-badge gray">ETA Prediction</span>
+              <span class="svc-badge gray">Anomaly Detection</span>
+            </div>
+          </div>
+          <div class="layer-arrow">↓</div>
+
+          <!-- Layer 6: Storage -->
+          <div class="layer-card" style="border-top: 3px solid #4CAF50;">
+            <div class="layer-title">
+              <div class="layer-num" style="background:#4CAF50;">6</div>
+              💾 Storage
+            </div>
+            <div class="badges-wrap">
+              <span class="svc-badge green">DynamoDB</span>
+              <span class="svc-badge green">S3 Data Lake</span>
+              <span class="svc-badge green">Timestream (time-series)</span>
+              <span class="svc-badge gray">ElastiCache Redis</span>
+              <span class="svc-badge gray">99.99% uptime</span>
+            </div>
+          </div>
+          <div class="layer-arrow">↓</div>
+
+          <!-- Layer 7: Event Processing -->
+          <div class="layer-card" style="border-top: 3px solid #00BCD4;">
+            <div class="layer-title">
+              <div class="layer-num" style="background:#00BCD4;">7</div>
+              🔀 Event Processing
+            </div>
+            <div class="badges-wrap">
+              <span class="svc-badge teal">EventBridge</span>
+              <span class="svc-badge teal">Step Functions</span>
+              <span class="svc-badge teal">SQS Queues</span>
+              <span class="svc-badge gray">Dead Letter Queue</span>
+            </div>
+          </div>
+          <div class="layer-arrow">↓</div>
+
+          <!-- Layer 8: Notifications -->
+          <div class="layer-card" style="border-top: 3px solid #E91E63;">
+            <div class="layer-title">
+              <div class="layer-num" style="background:#E91E63;">8</div>
+              🔔 Notifications
+            </div>
+            <div class="badges-wrap">
+              <span class="svc-badge red">SNS Push</span>
+              <span class="svc-badge red">SES Email</span>
+              <span class="svc-badge red">Pinpoint SMS</span>
+              <span class="svc-badge gray">Multi-channel fanout</span>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="legend">
+            <h3>🎨 Color Legend</h3>
+            <div class="legend-items">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#FF9800;"></div>
+                <span>AWS Core Services (orange)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#2196F3;"></div>
+                <span>Data Services (blue)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#9C27B0;"></div>
+                <span>AI / ML Services (purple)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#4CAF50;"></div>
+                <span>Storage Services (green)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#F44336;"></div>
+                <span>Compute / Lambda (red)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#9E9E9E;"></div>
+                <span>Configuration / Metadata (gray)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="highlights">
+            <h3>✦ Architecture Highlights</h3>
+            <div class="highlight-list">
+              <div class="highlight-item">⚡ Sub-500ms end-to-end latency</div>
+              <div class="highlight-item">🔄 Fully serverless & auto-scaling</div>
+              <div class="highlight-item">📡 Offline-first with IoT Greengrass</div>
+              <div class="highlight-item">🔒 WAF + KMS + GuardDuty security</div>
+              <div class="highlight-item">🤖 Real-time AI/ML enrichment</div>
+              <div class="highlight-item">🌍 Global CDN via CloudFront</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ---- SIDE COLUMN ---- -->
+        <div class="arch-side">
+
+          <!-- IoT Edge -->
+          <div class="side-card" style="border-top:3px solid #795548;">
+            <h3>📡 Edge Computing</h3>
+            <div class="side-badge-list">
+              <div class="side-badge"><div class="dot" style="background:#795548;"></div>IoT Greengrass</div>
+              <div class="side-badge"><div class="dot" style="background:#795548;"></div>Local ML Inference</div>
+              <div class="side-badge"><div class="dot" style="background:#795548;"></div>Offline Buffering</div>
+              <div class="side-badge"><div class="dot" style="background:#795548;"></div>Auto Sync on Reconnect</div>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="side-card" style="border-top:3px solid #E74C3C;">
+            <h3>🔒 Security</h3>
+            <div class="side-badge-list">
+              <div class="side-badge"><div class="dot" style="background:#E74C3C;"></div>AWS WAF</div>
+              <div class="side-badge"><div class="dot" style="background:#E74C3C;"></div>KMS Encryption</div>
+              <div class="side-badge"><div class="dot" style="background:#E74C3C;"></div>GuardDuty</div>
+              <div class="side-badge"><div class="dot" style="background:#E74C3C;"></div>VPC Isolation</div>
+              <div class="side-badge"><div class="dot" style="background:#E74C3C;"></div>IAM Least Privilege</div>
+            </div>
+          </div>
+
+          <!-- Monitoring -->
+          <div class="side-card" style="border-top:3px solid #607D8B;">
+            <h3>📈 Monitoring</h3>
+            <div class="side-badge-list">
+              <div class="side-badge"><div class="dot" style="background:#607D8B;"></div>CloudWatch</div>
+              <div class="side-badge"><div class="dot" style="background:#607D8B;"></div>X-Ray Tracing</div>
+              <div class="side-badge"><div class="dot" style="background:#607D8B;"></div>CloudTrail Audit</div>
+              <div class="side-badge"><div class="dot" style="background:#607D8B;"></div>Config Rules</div>
+            </div>
+          </div>
+
+          <!-- CDN / Frontend -->
+          <div class="side-card" style="border-top:3px solid #FF9800;">
+            <h3>🌍 CDN & Frontend</h3>
+            <div class="side-badge-list">
+              <div class="side-badge"><div class="dot" style="background:#FF9800;"></div>CloudFront CDN</div>
+              <div class="side-badge"><div class="dot" style="background:#FF9800;"></div>S3 Static Hosting</div>
+              <div class="side-badge"><div class="dot" style="background:#FF9800;"></div>Route 53 DNS</div>
+              <div class="side-badge"><div class="dot" style="background:#FF9800;"></div>ACM TLS Certs</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>TrackAI Mockups · <a href="https://github.com/jprime81/trackai-mockups" target="_blank" rel="noopener">GitHub</a> · <a href="index.html">← All Mockups</a></p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackAI – Emergency SOS</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .mockup-page {
+      background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+    }
+    .mockup-nav {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    /* Emergency specific */
+    .emergency-screen { background: #fff; }
+    .emergency-header {
+      background: #E74C3C;
+      padding: 44px 16px 16px;
+      text-align: center;
+    }
+    .emergency-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .emergency-blink {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: white;
+      animation: blink 1s infinite;
+    }
+
+    /* SOS button */
+    .sos-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 20px;
+      background: #fff8f8;
+    }
+    .sos-outer {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .sos-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid rgba(231,76,60,0.4);
+      animation: pulseRing 2s ease-out infinite;
+    }
+    .sos-ring:nth-child(1) { width: 130px; height: 130px; animation-delay: 0s; }
+    .sos-ring:nth-child(2) { width: 130px; height: 130px; animation-delay: 0.5s; }
+    .sos-ring:nth-child(3) { width: 130px; height: 130px; animation-delay: 1s; }
+    .sos-btn {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ff6b6b, #c0392b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 25px rgba(231,76,60,0.55);
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+      border: none;
+    }
+    .sos-btn-text {
+      font-size: 22px;
+      font-weight: 900;
+      color: white;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .sos-btn-sub {
+      font-size: 9px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* GPS card */
+    .gps-card {
+      margin: 0 12px 10px;
+      background: white;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border: 1px solid #fde8e8;
+    }
+    .gps-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .gps-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .gps-accuracy {
+      font-size: 10px;
+      font-weight: 600;
+      color: #27AE60;
+      background: rgba(39,174,96,0.1);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .gps-coords {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2C3E50;
+      font-family: monospace;
+      margin-bottom: 4px;
+    }
+    .gps-place {
+      font-size: 12px;
+      color: #E74C3C;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* status checklist */
+    .status-list {
+      margin: 0 12px 10px;
+      background: white;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .status-list-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .status-item:last-child { border-bottom: none; }
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #27AE60;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .check-circle.pending {
+      background: #F39C12;
+      animation: pulse 1.5s infinite;
+    }
+    .status-text { font-size: 13px; color: #2C3E50; font-weight: 500; flex: 1; }
+    .status-time { font-size: 10px; color: #7F8C8D; }
+
+    /* countdown */
+    .countdown-bar {
+      margin: 0 12px 10px;
+      background: #FFF3CD;
+      border: 1px solid #F39C12;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .countdown-info { font-size: 12px; color: #7F6000; }
+    .countdown-info strong { font-size: 13px; color: #E65100; }
+    .countdown-timer {
+      font-size: 22px;
+      font-weight: 900;
+      color: #E74C3C;
+      font-family: monospace;
+    }
+
+    /* emergency contacts */
+    .contacts-section {
+      margin: 0 12px 10px;
+    }
+    .contacts-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .contact-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .contact-btn {
+      flex: 1;
+      background: white;
+      border: 1.5px solid #E0E0E0;
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .contact-btn.rescue {
+      border-color: #E74C3C;
+      background: #fff8f8;
+    }
+    .contact-btn .cb-emoji { font-size: 20px; margin-bottom: 4px; display: block; }
+    .contact-btn .cb-name { font-size: 10px; font-weight: 600; color: #2C3E50; display: block; }
+    .contact-btn .cb-role { font-size: 9px; color: #7F8C8D; display: block; }
+
+    /* cancel button */
+    .cancel-btn {
+      margin: 0 12px 12px;
+      width: calc(100% - 24px);
+      background: white;
+      border: 2px solid #E0E0E0;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #7F8C8D;
+      cursor: pointer;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-page">
+
+    <div class="mockup-nav">
+      <a href="index.html" class="back-link" style="background:rgba(255,255,255,0.2);color:white;">← Back to Home</a>
+      <div style="text-align:right;">
+        <div class="page-title" style="font-size:22px;">🚨 Emergency SOS</div>
+        <div class="page-subtitle" style="font-size:13px;margin-bottom:0;">Emergency Activation Screen</div>
+      </div>
+    </div>
+
+    <!-- phone -->
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen emergency-screen">
+
+        <!-- Emergency Header -->
+        <div class="emergency-header">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:0;margin-bottom:8px;">
+            <span style="font-size:11px;color:rgba(255,255,255,0.8);">11:43 AM</span>
+            <span style="font-size:11px;color:rgba(255,255,255,0.8);">📶 🔋72%</span>
+          </div>
+          <div class="emergency-title">
+            <div class="emergency-blink"></div>
+            EMERGENCY MODE ACTIVE
+            <div class="emergency-blink"></div>
+          </div>
+        </div>
+
+        <!-- SOS button section -->
+        <div class="sos-container">
+          <div class="sos-outer">
+            <div class="sos-ring"></div>
+            <div class="sos-ring"></div>
+            <div class="sos-ring"></div>
+            <button class="sos-btn">
+              <span class="sos-btn-text">SOS</span>
+              <span class="sos-btn-sub">ACTIVE</span>
+            </button>
+          </div>
+          <div style="font-size:12px;color:#E74C3C;font-weight:700;text-align:center;">
+            Emergency services have been notified
+          </div>
+        </div>
+
+        <!-- GPS card -->
+        <div class="gps-card">
+          <div class="gps-row">
+            <span class="gps-label">📍 GPS Coordinates</span>
+            <span class="gps-accuracy">±3m accuracy</span>
+          </div>
+          <div class="gps-coords">46.8182° N, 8.2275° E</div>
+          <div class="gps-place">📌 Swiss Alps Trail 4B, Canton Uri, Switzerland</div>
+        </div>
+
+        <!-- status checklist -->
+        <div class="status-list">
+          <div class="status-list-title">Alert Status</div>
+          <div class="status-item">
+            <div class="check-circle">✓</div>
+            <span class="status-text">SMS sent to 3 contacts</span>
+            <span class="status-time">0:02</span>
+          </div>
+          <div class="status-item">
+            <div class="check-circle">✓</div>
+            <span class="status-text">Email alert dispatched</span>
+            <span class="status-time">0:03</span>
+          </div>
+          <div class="status-item">
+            <div class="check-circle">✓</div>
+            <span class="status-text">Location shared (live)</span>
+            <span class="status-time">0:04</span>
+          </div>
+          <div class="status-item">
+            <div class="check-circle pending">⏳</div>
+            <span class="status-text">Emergency services notified</span>
+            <span class="status-time" style="color:#F39C12;">Pending</span>
+          </div>
+        </div>
+
+        <!-- countdown timer -->
+        <div class="countdown-bar">
+          <div class="countdown-info">
+            <div style="font-weight:700;margin-bottom:2px;">⏱️ Auto-Call Timer</div>
+            <div>Emergency services will be<br><strong>called automatically</strong></div>
+          </div>
+          <div class="countdown-timer">00:45</div>
+        </div>
+
+        <!-- emergency contacts -->
+        <div class="contacts-section">
+          <div class="contacts-title">Emergency Contacts</div>
+          <div class="contact-btns">
+            <div class="contact-btn">
+              <span class="cb-emoji">👩</span>
+              <span class="cb-name">Mom</span>
+              <span class="cb-role">Primary</span>
+            </div>
+            <div class="contact-btn">
+              <span class="cb-emoji">👨</span>
+              <span class="cb-name">Dad</span>
+              <span class="cb-role">Secondary</span>
+            </div>
+            <div class="contact-btn rescue">
+              <span class="cb-emoji">🏔️</span>
+              <span class="cb-name">Mountain</span>
+              <span class="cb-role" style="color:#E74C3C;">Rescue</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- cancel -->
+        <div class="cancel-btn">Cancel Alert — I'm Safe</div>
+
+        <!-- padding bottom -->
+        <div style="height:20px;"></div>
+
+      </div>
+    </div>
+
+    <div style="margin-top:24px;text-align:center;color:rgba(255,255,255,0.75);font-size:13px;max-width:420px;">
+      Emergency activation with GPS broadcast, multi-channel alerts, and auto-call timer.
+    </div>
+
+  </div>
+</body>
+</html>
