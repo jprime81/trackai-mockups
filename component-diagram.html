@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackAI – System Components</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: var(--bg-gray); }
+
+    .top-bar {
+      background: white;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .comp-header {
+      background: linear-gradient(135deg, #1a252f 0%, #2c3e50 60%, #7B68EE 100%);
+      color: white;
+      padding: 48px 32px 40px;
+      text-align: center;
+    }
+    .comp-header h1 { font-size: 34px; font-weight: 800; margin-bottom: 10px; }
+    .comp-header p  { font-size: 15px; opacity: 0.8; max-width: 620px; margin: 0 auto; }
+    .comp-badge {
+      display: inline-block;
+      background: rgba(123,104,238,0.25);
+      border: 1px solid rgba(123,104,238,0.5);
+      color: #c3b8ff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .comp-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .comp-card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.2s;
+      border-top: 3px solid var(--comp-color, #4A90E2);
+      display: flex;
+      flex-direction: column;
+    }
+    .comp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .comp-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+    .comp-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2C3E50;
+      margin-bottom: 10px;
+    }
+    .comp-subs {
+      list-style: none;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+    .comp-subs li {
+      font-size: 11px;
+      color: #7F8C8D;
+      padding: 3px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .comp-subs li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--comp-color, #4A90E2);
+      flex-shrink: 0;
+    }
+    .comp-spec {
+      font-size: 11px;
+      color: #555;
+      background: #F8F9FA;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .comp-perf {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--comp-bg, rgba(74,144,226,0.1));
+      color: var(--comp-color, #4A90E2);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      width: fit-content;
+    }
+
+    @media (max-width: 1100px) {
+      .comp-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 800px) {
+      .comp-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .comp-grid { grid-template-columns: 1fr; }
+      .comp-content { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← Back to Home</a>
+    <span style="font-size:13px;color:#7F8C8D;">TrackAI System Components</span>
+  </div>
+
+  <header class="comp-header">
+    <div class="comp-badge">🔲 14 Components</div>
+    <h1>System Components</h1>
+    <p>All 14 major components of the TrackAI platform — from mobile client to analytics dashboard — with technical specifications and performance metrics.</p>
+  </header>
+
+  <main>
+    <div class="comp-content">
+      <div class="comp-grid">
+
+        <!-- 1. Mobile Client -->
+        <div class="comp-card" style="--comp-color:#4A90E2;--comp-bg:rgba(74,144,226,0.1);">
+          <div class="comp-icon">📱</div>
+          <div class="comp-name">Mobile Client</div>
+          <ul class="comp-subs">
+            <li>React Native (iOS &amp; Android)</li>
+            <li>Offline mode with local cache</li>
+            <li>Background GPS tracking</li>
+            <li>Expo EAS build pipeline</li>
+          </ul>
+          <div class="comp-spec">GPS updates every 15 seconds. Battery-optimized with adaptive intervals.</div>
+          <span class="comp-perf">⚡ 15s GPS interval</span>
+        </div>
+
+        <!-- 2. Authentication -->
+        <div class="comp-card" style="--comp-color:#FF9800;--comp-bg:rgba(255,152,0,0.1);">
+          <div class="comp-icon">🔐</div>
+          <div class="comp-name">Authentication</div>
+          <ul class="comp-subs">
+            <li>Amazon Cognito User Pools</li>
+            <li>JWT access &amp; refresh tokens</li>
+            <li>MFA (TOTP / SMS)</li>
+            <li>Social OAuth (Google, Apple)</li>
+          </ul>
+          <div class="comp-spec">Token expiry: 1h access, 30d refresh. MFA enforced for family group admin.</div>
+          <span class="comp-perf">🔒 MFA support</span>
+        </div>
+
+        <!-- 3. API Layer -->
+        <div class="comp-card" style="--comp-color:#2196F3;--comp-bg:rgba(33,150,243,0.1);">
+          <div class="comp-icon">🌐</div>
+          <div class="comp-name">API Layer</div>
+          <ul class="comp-subs">
+            <li>API Gateway (REST)</li>
+            <li>AppSync (GraphQL)</li>
+            <li>WebSocket real-time</li>
+            <li>Request throttling &amp; quotas</li>
+          </ul>
+          <div class="comp-spec">REST for location writes; GraphQL + subscriptions for live family feed.</div>
+          <span class="comp-perf">🔄 REST + GraphQL</span>
+        </div>
+
+        <!-- 4. Data Ingestion -->
+        <div class="comp-card" style="--comp-color:#00ACC1;--comp-bg:rgba(0,172,193,0.1);">
+          <div class="comp-icon">📊</div>
+          <div class="comp-name">Data Ingestion</div>
+          <ul class="comp-subs">
+            <li>Kinesis Data Streams</li>
+            <li>Kinesis Data Firehose</li>
+            <li>Shard auto-scaling</li>
+            <li>24h retention window</li>
+          </ul>
+          <div class="comp-spec">Partitioned by user ID. Fan-out to multiple Lambda consumers.</div>
+          <span class="comp-perf">📈 10k events/sec</span>
+        </div>
+
+        <!-- 5. Processing -->
+        <div class="comp-card" style="--comp-color:#F44336;--comp-bg:rgba(244,67,54,0.1);">
+          <div class="comp-icon">⚡</div>
+          <div class="comp-name">Processing</div>
+          <ul class="comp-subs">
+            <li>AWS Lambda (Node.js 20)</li>
+            <li>3 parallel consumer functions</li>
+            <li>Reserved concurrency</li>
+            <li>Dead letter queue fallback</li>
+          </ul>
+          <div class="comp-spec">Auto-scales 0 → 1000 concurrent executions. Zero server management.</div>
+          <span class="comp-perf">⏱ &lt;100ms execution</span>
+        </div>
+
+        <!-- 6. AI/ML -->
+        <div class="comp-card" style="--comp-color:#9C27B0;--comp-bg:rgba(156,39,176,0.1);">
+          <div class="comp-icon">🤖</div>
+          <div class="comp-name">AI / ML</div>
+          <ul class="comp-subs">
+            <li>SageMaker — ETA models</li>
+            <li>Amazon Bedrock — LLM insights</li>
+            <li>Location Service — geocoding</li>
+            <li>Anomaly detection pipeline</li>
+          </ul>
+          <div class="comp-spec">ETA model retrained weekly on historical trip data. P95 accuracy: ±8 min.</div>
+          <span class="comp-perf">🎯 ±8min ETA accuracy</span>
+        </div>
+
+        <!-- 7. Storage -->
+        <div class="comp-card" style="--comp-color:#4CAF50;--comp-bg:rgba(76,175,80,0.1);">
+          <div class="comp-icon">💾</div>
+          <div class="comp-name">Storage</div>
+          <ul class="comp-subs">
+            <li>DynamoDB — primary data store</li>
+            <li>S3 — location history archive</li>
+            <li>Timestream — time-series data</li>
+            <li>ElastiCache Redis — caching</li>
+          </ul>
+          <div class="comp-spec">DynamoDB on-demand mode. S3 lifecycle → Glacier after 90d.</div>
+          <span class="comp-perf">🟢 99.99% uptime</span>
+        </div>
+
+        <!-- 8. Event Processing -->
+        <div class="comp-card" style="--comp-color:#009688;--comp-bg:rgba(0,150,136,0.1);">
+          <div class="comp-icon">🔀</div>
+          <div class="comp-name">Event Processing</div>
+          <ul class="comp-subs">
+            <li>EventBridge (event bus)</li>
+            <li>Step Functions (workflows)</li>
+            <li>SQS (message queues)</li>
+            <li>Schema registry</li>
+          </ul>
+          <div class="comp-spec">Emergency workflows use Step Functions with 90-min timeout and escalation.</div>
+          <span class="comp-perf">📋 Visual workflows</span>
+        </div>
+
+        <!-- 9. Notifications -->
+        <div class="comp-card" style="--comp-color:#E91E63;--comp-bg:rgba(233,30,99,0.1);">
+          <div class="comp-icon">🔔</div>
+          <div class="comp-name">Notifications</div>
+          <ul class="comp-subs">
+            <li>SNS — push notifications</li>
+            <li>SES — transactional email</li>
+            <li>Pinpoint — SMS campaigns</li>
+            <li>Multi-channel fanout</li>
+          </ul>
+          <div class="comp-spec">Emergency alerts go to all 3 channels simultaneously. Delivery confirmation tracked.</div>
+          <span class="comp-perf">📲 Multi-channel</span>
+        </div>
+
+        <!-- 10. Edge Computing -->
+        <div class="comp-card" style="--comp-color:#795548;--comp-bg:rgba(121,85,72,0.1);">
+          <div class="comp-icon">📡</div>
+          <div class="comp-name">Edge Computing</div>
+          <ul class="comp-subs">
+            <li>IoT Greengrass v2</li>
+            <li>Local ML inference</li>
+            <li>Offline data buffering</li>
+            <li>Auto-sync on reconnect</li>
+          </ul>
+          <div class="comp-spec">Buffers up to 500 location points locally. Syncs to Kinesis on reconnection.</div>
+          <span class="comp-perf">📴 Offline mode</span>
+        </div>
+
+        <!-- 11. Security -->
+        <div class="comp-card" style="--comp-color:#E74C3C;--comp-bg:rgba(231,76,60,0.1);">
+          <div class="comp-icon">🔒</div>
+          <div class="comp-name">Security</div>
+          <ul class="comp-subs">
+            <li>AWS WAF (web firewall)</li>
+            <li>KMS (encryption keys)</li>
+            <li>GuardDuty (threat detection)</li>
+            <li>VPC + PrivateLink isolation</li>
+          </ul>
+          <div class="comp-spec">All data encrypted at rest (AES-256) and in transit (TLS 1.3). SOC 2 compliant.</div>
+          <span class="comp-perf">🛡 SOC 2 compliant</span>
+        </div>
+
+        <!-- 12. Monitoring -->
+        <div class="comp-card" style="--comp-color:#607D8B;--comp-bg:rgba(96,125,139,0.1);">
+          <div class="comp-icon">📈</div>
+          <div class="comp-name">Monitoring</div>
+          <ul class="comp-subs">
+            <li>CloudWatch metrics &amp; logs</li>
+            <li>X-Ray distributed tracing</li>
+            <li>CloudTrail audit log</li>
+            <li>PagerDuty alerting</li>
+          </ul>
+          <div class="comp-spec">P95 latency dashboards per service. Auto-alert on error rate &gt; 0.1%.</div>
+          <span class="comp-perf">📊 Full observability</span>
+        </div>
+
+        <!-- 13. CDN -->
+        <div class="comp-card" style="--comp-color:#FF9800;--comp-bg:rgba(255,152,0,0.1);">
+          <div class="comp-icon">🌍</div>
+          <div class="comp-name">CDN &amp; Hosting</div>
+          <ul class="comp-subs">
+            <li>CloudFront (400+ PoPs)</li>
+            <li>S3 static web hosting</li>
+            <li>Route 53 DNS &amp; health checks</li>
+            <li>ACM TLS certificate management</li>
+          </ul>
+          <div class="comp-spec">Static assets cached at edge. API calls routed to nearest AWS region.</div>
+          <span class="comp-perf">🚀 &lt;50ms global latency</span>
+        </div>
+
+        <!-- 14. Analytics -->
+        <div class="comp-card" style="--comp-color:#3F51B5;--comp-bg:rgba(63,81,181,0.1);">
+          <div class="comp-icon">📊</div>
+          <div class="comp-name">Analytics</div>
+          <ul class="comp-subs">
+            <li>Amazon QuickSight</li>
+            <li>Athena SQL on S3</li>
+            <li>Real-time dashboards</li>
+            <li>Usage &amp; safety reports</li>
+          </ul>
+          <div class="comp-spec">Trip analytics, emergency frequency, family engagement metrics refreshed hourly.</div>
+          <span class="comp-perf">📉 Real-time dashboards</span>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>TrackAI Mockups · <a href="https://github.com/jprime81/trackai-mockups" target="_blank" rel="noopener">GitHub</a> · <a href="index.html">← All Mockups</a></p>
+  </footer>
+
+</body>
+</html>

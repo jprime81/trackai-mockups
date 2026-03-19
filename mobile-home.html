@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackAI – Home Screen</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ---- page chrome ---- */
+    .mockup-page { gap: 0; }
+    .mockup-nav {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    /* ---- inner phone content ---- */
+    .screen-content { padding: 0 0 80px; }
+
+    /* map section */
+    .map-section {
+      height: 230px;
+      background: linear-gradient(160deg, #c8e6c9 0%, #a5d6a7 40%, #81c784 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .map-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .map-road {
+      position: absolute;
+      bottom: 60px;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 5px;
+    }
+    .map-location-pin {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .pin-dot.current {
+      background: #4A90E2;
+      width: 20px;
+      height: 20px;
+      position: relative;
+    }
+    .pin-dot.current::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(74,144,226,0.4);
+      animation: pulseRing 1.5s ease-out infinite;
+    }
+    .pin-dot.destination { background: #E74C3C; }
+    .pin-label {
+      background: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-top: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+    .map-overlay-pill {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.6);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 16px;
+      white-space: nowrap;
+    }
+    .map-zoom-btns {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .zoom-btn {
+      width: 28px;
+      height: 28px;
+      background: white;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      color: #333;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* journey card */
+    .journey-card {
+      margin: 12px;
+      background: white;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .journey-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .journey-route {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #2C3E50;
+    }
+    .route-arrow { color: #4A90E2; font-size: 18px; }
+    .journey-badge {
+      background: rgba(74,144,226,0.1);
+      color: #4A90E2;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .journey-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .j-stat { text-align: center; }
+    .j-stat .val { font-size: 16px; font-weight: 700; color: #2C3E50; display: block; }
+    .j-stat .lbl { font-size: 10px; color: #7F8C8D; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #7F8C8D;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .progress-bar { margin-bottom: 4px; }
+
+    /* AI insight */
+    .ai-insight {
+      margin: 0 12px 12px;
+      background: linear-gradient(135deg, #e8f0fe 0%, #f3e8ff 100%);
+      border: 1px solid rgba(74,144,226,0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .ai-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #4A90E2, #7B68EE);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      color: white;
+    }
+    .ai-text { font-size: 12px; color: #2C3E50; line-height: 1.5; }
+    .ai-label { font-size: 10px; font-weight: 700; color: #4A90E2; margin-bottom: 3px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* family strip */
+    .family-section {
+      padding: 0 12px 12px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .family-strip {
+      display: flex;
+      gap: 12px;
+    }
+    .family-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .avatar-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      border: 2px solid #27AE60;
+      background: #f0f9f4;
+      position: relative;
+    }
+    .avatar-ring.warning { border-color: #F39C12; background: #fffbf0; }
+    .avatar-ring.blue   { border-color: #4A90E2; background: #f0f5fe; }
+    .avatar-status {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #27AE60;
+      border: 2px solid white;
+    }
+    .avatar-status.warning { background: #F39C12; }
+    .avatar-name { font-size: 10px; font-weight: 600; color: #2C3E50; }
+
+    /* action buttons */
+    .action-row {
+      display: flex;
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .action-btn.call { background: rgba(74,144,226,0.1); color: #4A90E2; }
+    .action-btn.sos  { background: #E74C3C; color: white; }
+
+    /* bottom nav */
+    .phone-bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid #E0E0E0;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 16px;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 9px;
+      color: #7F8C8D;
+    }
+    .nav-item.active { color: #4A90E2; }
+    .nav-icon { font-size: 20px; }
+    .nav-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #4A90E2;
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-page">
+
+    <!-- top bar -->
+    <div class="mockup-nav">
+      <a href="index.html" class="back-link">← Back to Home</a>
+      <div style="text-align:right;">
+        <div class="page-title" style="font-size:22px;">📱 Home Screen</div>
+        <div class="page-subtitle" style="font-size:13px;margin-bottom:0;">Active Journey Tracking</div>
+      </div>
+    </div>
+
+    <!-- phone -->
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="screen-content">
+
+          <!-- status bar -->
+          <div class="status-bar" style="color:#2C3E50;">
+            <span>9:42 AM</span>
+            <span style="font-size:14px;letter-spacing:1px;">▂▄▆█</span>
+            <span>📶 🔋87%</span>
+          </div>
+
+          <!-- screen header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 10px;">
+            <div>
+              <div style="font-size:18px;font-weight:800;color:#2C3E50;">Sarah's Trip 🚗</div>
+              <div style="font-size:12px;color:#27AE60;font-weight:600;display:flex;align-items:center;gap:5px;">
+                <span style="width:8px;height:8px;border-radius:50%;background:#27AE60;display:inline-block;"></span>
+                Live Tracking Active
+              </div>
+            </div>
+            <div style="font-size:22px;cursor:pointer;">🔔</div>
+          </div>
+
+          <!-- map -->
+          <div class="map-section">
+            <div class="map-grid-overlay"></div>
+
+            <!-- SVG route line -->
+            <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 384 230" preserveAspectRatio="none">
+              <path d="M 40 180 Q 100 150 160 140 Q 220 130 280 100 Q 330 75 360 50" 
+                    stroke="#4A90E2" stroke-width="3" fill="none" stroke-dasharray="6 3" opacity="0.7"/>
+              <path d="M 40 180 Q 100 150 160 140 Q 220 130 260 108" 
+                    stroke="#4A90E2" stroke-width="4" fill="none"/>
+            </svg>
+
+            <!-- Paris pin (start) -->
+            <div class="map-location-pin" style="bottom:38px;left:24px;">
+              <div class="pin-dot" style="background:#27AE60;"></div>
+              <div class="pin-label">Paris</div>
+            </div>
+
+            <!-- Current location -->
+            <div class="map-location-pin" style="top:90px;left:240px;">
+              <div class="pin-dot current"></div>
+              <div class="pin-label" style="background:#4A90E2;color:white;">You</div>
+            </div>
+
+            <!-- Rome pin (end) -->
+            <div class="map-location-pin" style="top:28px;right:18px;">
+              <div class="pin-dot destination"></div>
+              <div class="pin-label">Rome</div>
+            </div>
+
+            <!-- overlay info pill -->
+            <div class="map-overlay-pill">🛰️ GPS Lock · 4 satellites</div>
+
+            <!-- zoom buttons -->
+            <div class="map-zoom-btns">
+              <div class="zoom-btn">+</div>
+              <div class="zoom-btn">−</div>
+            </div>
+          </div>
+
+          <!-- journey card -->
+          <div class="journey-card">
+            <div class="journey-header">
+              <div class="journey-route">
+                <span>Paris</span>
+                <span class="route-arrow">→</span>
+                <span>Rome</span>
+              </div>
+              <span class="journey-badge">🟢 On Track</span>
+            </div>
+            <div class="journey-stats">
+              <div class="j-stat">
+                <span class="val">1,450 km</span>
+                <span class="lbl">Total Distance</span>
+              </div>
+              <div class="j-stat">
+                <span class="val">971 km</span>
+                <span class="lbl">Completed</span>
+              </div>
+              <div class="j-stat">
+                <span class="val">6:15 PM</span>
+                <span class="lbl">ETA</span>
+              </div>
+              <div class="j-stat">
+                <span class="val">479 km</span>
+                <span class="lbl">Remaining</span>
+              </div>
+            </div>
+            <div class="progress-label">
+              <span>Journey Progress</span>
+              <span style="color:#4A90E2;font-weight:700;">67%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width:67%;"></div>
+            </div>
+          </div>
+
+          <!-- AI insight -->
+          <div class="ai-insight">
+            <div class="ai-icon">✨</div>
+            <div>
+              <div class="ai-label">AI Insight</div>
+              <div class="ai-text">You're making good time! Expected arrival: <strong>6:15 PM</strong>. Traffic is light on A8 — no delays ahead. Average speed 112 km/h.</div>
+            </div>
+          </div>
+
+          <!-- family section -->
+          <div class="family-section">
+            <div class="section-title">Family Watching</div>
+            <div class="family-strip">
+              <div class="family-avatar">
+                <div class="avatar-ring blue">
+                  👨
+                  <div class="avatar-status"></div>
+                </div>
+                <span class="avatar-name">Mike</span>
+              </div>
+              <div class="family-avatar">
+                <div class="avatar-ring warning">
+                  👧
+                  <div class="avatar-status warning"></div>
+                </div>
+                <span class="avatar-name">Emma</span>
+              </div>
+              <div class="family-avatar">
+                <div class="avatar-ring">
+                  👴
+                  <div class="avatar-status"></div>
+                </div>
+                <span class="avatar-name">Dad</span>
+              </div>
+              <div class="family-avatar">
+                <div class="avatar-ring" style="background:#f5f5f5;border-color:#ccc;font-size:14px;color:#7F8C8D;">+2</div>
+                <span class="avatar-name">More</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- actions -->
+          <div class="action-row">
+            <button class="action-btn call">📞 Call Family</button>
+            <button class="action-btn sos">🚨 SOS</button>
+          </div>
+
+          <!-- speed / conditions -->
+          <div style="padding:0 12px 12px;">
+            <div style="background:#f8f9fa;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;">
+              <div style="text-align:center;">
+                <div style="font-size:15px;font-weight:700;color:#2C3E50;">112</div>
+                <div style="font-size:10px;color:#7F8C8D;">km/h</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:15px;font-weight:700;color:#27AE60;">🟢</div>
+                <div style="font-size:10px;color:#7F8C8D;">Traffic</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:15px;font-weight:700;color:#2C3E50;">22°C</div>
+                <div style="font-size:10px;color:#7F8C8D;">Weather</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:15px;font-weight:700;color:#2C3E50;">87%</div>
+                <div style="font-size:10px;color:#7F8C8D;">Battery</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- bottom nav -->
+        <div class="phone-bottom-nav">
+          <div class="nav-item active">
+            <div class="nav-icon">🗺️</div>
+            <div class="nav-dot"></div>
+            <span>Map</span>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">🚗</div>
+            <span>Journey</span>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">👨‍👩‍👧</div>
+            <span>Family</span>
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">👤</div>
+            <span>Profile</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- caption -->
+    <div style="margin-top:24px;text-align:center;color:rgba(255,255,255,0.75);font-size:13px;max-width:420px;">
+      Active journey tracking with AI-powered ETA, real-time traffic, and family visibility.
+    </div>
+
+  </div>
+</body>
+</html>

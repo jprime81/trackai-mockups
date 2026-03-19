@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackAI – Design System</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: var(--bg-gray); }
+
+    .top-bar {
+      background: white;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .ds-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #E91E63 100%);
+      color: white;
+      padding: 48px 32px 40px;
+      text-align: center;
+    }
+    .ds-header h1 { font-size: 34px; font-weight: 800; margin-bottom: 10px; }
+    .ds-header p  { font-size: 15px; opacity: 0.85; max-width: 620px; margin: 0 auto; }
+    .ds-badge {
+      display: inline-block;
+      background: rgba(233,30,99,0.25);
+      border: 1px solid rgba(233,30,99,0.5);
+      color: #f48fb1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .ds-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+
+    /* Section wrapper */
+    .ds-section {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .ds-section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2C3E50;
+      margin-bottom: 6px;
+    }
+    .ds-section-sub {
+      font-size: 14px;
+      color: #7F8C8D;
+      margin-bottom: 24px;
+    }
+    .ds-divider { border: none; border-top: 1px solid #F0F0F0; margin: 24px 0; }
+
+    /* ---- Colors ---- */
+    .color-group { margin-bottom: 20px; }
+    .color-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .color-swatches { display: flex; flex-wrap: wrap; gap: 14px; }
+    .swatch {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 110px;
+    }
+    .swatch-color {
+      height: 64px;
+    }
+    .swatch-info {
+      padding: 8px 10px;
+      background: white;
+      border-top: 1px solid #F0F0F0;
+    }
+    .swatch-name { font-size: 12px; font-weight: 600; color: #2C3E50; display: block; }
+    .swatch-hex  { font-size: 11px; color: #7F8C8D; font-family: monospace; }
+
+    /* ---- Typography ---- */
+    .type-sample {
+      padding: 10px 0;
+      border-bottom: 1px solid #F8F9FA;
+    }
+    .type-sample:last-child { border-bottom: none; }
+    .type-meta {
+      font-size: 11px;
+      color: #7F8C8D;
+      font-family: monospace;
+      margin-top: 4px;
+    }
+
+    /* ---- Buttons ---- */
+    .btn-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .btn-sm  { padding: 8px 16px; font-size: 12px; }
+    .btn-lg  { padding: 16px 32px; font-size: 16px; }
+
+    /* ---- Cards ---- */
+    .card-showcase { display: flex; flex-wrap: wrap; gap: 20px; }
+    .showcase-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      min-width: 220px;
+      border: 1px solid #F0F0F0;
+      flex: 1;
+    }
+    .showcase-card .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .showcase-card .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2C3E50;
+      margin-bottom: 6px;
+    }
+    .showcase-card .card-body {
+      font-size: 13px;
+      color: #7F8C8D;
+    }
+    .ai-card {
+      background: linear-gradient(135deg, #e8f0fe, #f3e8ff);
+      border: 1px solid rgba(74,144,226,0.2);
+      border-radius: 12px;
+      padding: 16px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .ai-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ai-card-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #4A90E2, #7B68EE);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+    }
+    .ai-card-label { font-size: 12px; font-weight: 700; color: #4A90E2; }
+    .ai-card-body  { font-size: 13px; color: #333; line-height: 1.5; }
+
+    /* ---- Progress bars ---- */
+    .pb-showcase { display: flex; flex-direction: column; gap: 16px; }
+    .pb-row { display: flex; flex-direction: column; gap: 5px; }
+    .pb-meta { display: flex; justify-content: space-between; }
+    .pb-label { font-size: 13px; font-weight: 600; color: #2C3E50; }
+    .pb-pct   { font-size: 12px; font-weight: 600; color: #7F8C8D; }
+
+    /* ---- Status indicators ---- */
+    .status-showcase { display: flex; flex-wrap: wrap; gap: 24px; }
+    .status-group { min-width: 160px; }
+    .status-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .status-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 13px;
+      color: #2C3E50;
+    }
+    .map-pin {
+      width: 20px;
+      height: 26px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: inline-block;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .map-pin-wrap {
+      width: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    /* ---- Mobile components ---- */
+    .mobile-comps-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .mobile-comp-card {
+      background: #F8F9FA;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #E0E0E0;
+    }
+    .mobile-comp-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7F8C8D;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    /* Sample bottom nav */
+    .sample-bottom-nav {
+      background: white;
+      border: 1px solid #E0E0E0;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 12px;
+    }
+    .sbn-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 9px;
+      color: #7F8C8D;
+    }
+    .sbn-item.active { color: #4A90E2; }
+    .sbn-icon { font-size: 18px; }
+    .sbn-dot { width: 4px; height: 4px; border-radius: 50%; background: #4A90E2; }
+
+    /* Sample status bar */
+    .sample-status-bar {
+      background: white;
+      border: 1px solid #E0E0E0;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2C3E50;
+    }
+
+    @media (max-width: 800px) {
+      .mobile-comps-grid { grid-template-columns: 1fr; }
+      .color-swatches { gap: 10px; }
+      .swatch { width: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← Back to Home</a>
+    <span style="font-size:13px;color:#7F8C8D;">TrackAI Design System</span>
+  </div>
+
+  <header class="ds-header">
+    <div class="ds-badge">🎨 Design System v1.0</div>
+    <h1>Design System</h1>
+    <p>The complete visual language of TrackAI — colors, typography, components, and patterns that create a consistent, accessible interface.</p>
+  </header>
+
+  <main>
+    <div class="ds-content">
+
+      <!-- 1. Color Palette -->
+      <section class="ds-section">
+        <div class="ds-section-title">1. Color Palette</div>
+        <div class="ds-section-sub">Consistent use of color communicates meaning, hierarchy, and brand across all surfaces.</div>
+
+        <div class="color-group">
+          <div class="color-group-label">Primary Brand</div>
+          <div class="color-swatches">
+            <div class="swatch">
+              <div class="swatch-color" style="background:#4A90E2;"></div>
+              <div class="swatch-info"><span class="swatch-name">Primary Blue</span><span class="swatch-hex">#4A90E2</span></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#7B68EE;"></div>
+              <div class="swatch-info"><span class="swatch-name">Purple</span><span class="swatch-hex">#7B68EE</span></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:linear-gradient(135deg,#4A90E2,#7B68EE);"></div>
+              <div class="swatch-info"><span class="swatch-name">Gradient</span><span class="swatch-hex">Blue → Purple</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-group">
+          <div class="color-group-label">Status Colors</div>
+          <div class="color-swatches">
+            <div class="swatch">
+              <div class="swatch-color" style="background:#27AE60;"></div>
+              <div class="swatch-info"><span class="swatch-name">Success</span><span class="swatch-hex">#27AE60</span></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#F39C12;"></div>
+              <div class="swatch-info"><span class="swatch-name">Warning</span><span class="swatch-hex">#F39C12</span></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#E74C3C;"></div>
+              <div class="swatch-info"><span class="swatch-name">Danger</span><span class="swatch-hex">#E74C3C</span></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#3498DB;"></div>
+              <div class="swatch-info"><span class="swatch-name">Info</span><span class="swatch-hex">#3498DB</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-group">
+          <div class="color-group-label">Neutrals</div>
+          <div class="color-swatches">
+            <div class="swatch">
+              <div class="swatch-color" style="background:#2C3E50;"></div>
+              <div class="swatch-info"><span class="swatch-name">Text Dark</span><span class="swatch-hex">#2C3E50</span></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#7F8C8D;"></div>
+              <div class="swatch-info"><span class="swatch-name">Text Light</span><span class="swatch-hex">#7F8C8D</span></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#F8F9FA;border:1px solid #E0E0E0;"></div>
+              <div class="swatch-info"><span class="swatch-name">Background</span><span class="swatch-hex">#F8F9FA</span></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#E0E0E0;"></div>
+              <div class="swatch-info"><span class="swatch-name">Border</span><span class="swatch-hex">#E0E0E0</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Typography -->
+      <section class="ds-section">
+        <div class="ds-section-title">2. Typography</div>
+        <div class="ds-section-sub">Font stack: <code style="background:#F8F9FA;padding:2px 8px;border-radius:4px;font-size:13px;">-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif</code></div>
+
+        <div class="type-sample">
+          <h1 style="font-size:36px;font-weight:700;color:#2C3E50;">Heading 1 — 36px / 700</h1>
+          <div class="type-meta">font-size: 36px · font-weight: 700 · color: #2C3E50</div>
+        </div>
+        <div class="type-sample">
+          <h2 style="font-size:28px;font-weight:700;color:#2C3E50;">Heading 2 — 28px / 700</h2>
+          <div class="type-meta">font-size: 28px · font-weight: 700</div>
+        </div>
+        <div class="type-sample">
+          <h3 style="font-size:22px;font-weight:700;color:#2C3E50;">Heading 3 — 22px / 700</h3>
+          <div class="type-meta">font-size: 22px · font-weight: 700</div>
+        </div>
+        <div class="type-sample">
+          <h4 style="font-size:18px;font-weight:600;color:#2C3E50;">Heading 4 — 18px / 600</h4>
+          <div class="type-meta">font-size: 18px · font-weight: 600</div>
+        </div>
+        <div class="type-sample">
+          <h5 style="font-size:15px;font-weight:600;color:#2C3E50;">Heading 5 — 15px / 600</h5>
+          <div class="type-meta">font-size: 15px · font-weight: 600</div>
+        </div>
+        <div class="type-sample">
+          <h6 style="font-size:13px;font-weight:600;color:#7F8C8D;text-transform:uppercase;letter-spacing:0.5px;">HEADING 6 — LABEL STYLE</h6>
+          <div class="type-meta">font-size: 13px · uppercase · letter-spacing: 0.5px · color: #7F8C8D</div>
+        </div>
+        <div class="type-sample">
+          <p style="font-size:16px;color:#2C3E50;line-height:1.6;">Body text — The quick brown fox jumps over the lazy dog. TrackAI delivers AI-powered location tracking for families and individuals.</p>
+          <div class="type-meta">font-size: 16px · line-height: 1.6 · default body</div>
+        </div>
+        <div class="type-sample">
+          <p style="font-size:13px;color:#7F8C8D;">Small / caption text — Secondary descriptive copy for labels, timestamps, and metadata.</p>
+          <div class="type-meta">font-size: 13px · color: #7F8C8D</div>
+        </div>
+        <div class="type-sample">
+          <code style="font-size:13px;background:#F8F9FA;padding:4px 10px;border-radius:6px;color:#E74C3C;font-family:monospace;">Code: 46.8182° N, 8.2275° E</code>
+          <div class="type-meta">monospace · background: #F8F9FA · color: #E74C3C</div>
+        </div>
+      </section>
+
+      <!-- 3. Buttons -->
+      <section class="ds-section">
+        <div class="ds-section-title">3. Buttons</div>
+        <div class="ds-section-sub">Consistent action affordances across all sizes and states.</div>
+
+        <div class="ds-section-sub" style="font-weight:600;color:#2C3E50;margin-bottom:8px;">Standard sizes</div>
+        <div class="btn-showcase">
+          <a href="#" class="btn btn-primary">Primary Action</a>
+          <a href="#" class="btn btn-secondary">Secondary</a>
+          <a href="#" class="btn btn-danger">Danger</a>
+          <a href="#" class="btn btn-success">Success</a>
+        </div>
+
+        <hr class="ds-divider">
+        <div class="ds-section-sub" style="font-weight:600;color:#2C3E50;margin-bottom:8px;">With icons</div>
+        <div class="btn-showcase">
+          <a href="#" class="btn btn-primary">🗺️ View Map</a>
+          <a href="#" class="btn btn-danger">🚨 SOS Alert</a>
+          <a href="#" class="btn btn-success">✓ Confirm</a>
+          <a href="#" class="btn btn-secondary">📞 Call Family</a>
+        </div>
+
+        <hr class="ds-divider">
+        <div class="ds-section-sub" style="font-weight:600;color:#2C3E50;margin-bottom:8px;">Sizes</div>
+        <div class="btn-showcase">
+          <a href="#" class="btn btn-primary btn-sm">Small Button</a>
+          <a href="#" class="btn btn-primary">Default Button</a>
+          <a href="#" class="btn btn-primary btn-lg">Large Button</a>
+        </div>
+
+        <hr class="ds-divider">
+        <div class="ds-section-sub" style="font-weight:600;color:#2C3E50;margin-bottom:8px;">Pill / rounded</div>
+        <div class="btn-showcase">
+          <a href="#" class="btn btn-primary" style="border-radius:50px;">Rounded Primary</a>
+          <a href="#" class="btn btn-secondary" style="border-radius:50px;">Rounded Secondary</a>
+        </div>
+      </section>
+
+      <!-- 4. Cards -->
+      <section class="ds-section">
+        <div class="ds-section-title">4. Cards</div>
+        <div class="ds-section-sub">Card components used throughout the interface to group related content.</div>
+        <div class="card-showcase">
+
+          <div class="showcase-card">
+            <div class="card-label">Basic Card</div>
+            <div class="card-title">Journey Progress</div>
+            <div class="card-body">Paris → Rome · 1,450 km total · 67% complete · ETA 6:15 PM</div>
+          </div>
+
+          <div class="showcase-card" style="border-left:4px solid #27AE60;">
+            <div class="card-label">Card with Status</div>
+            <div class="card-title" style="display:flex;align-items:center;gap:8px;">
+              Sarah Chen
+              <span style="width:8px;height:8px;border-radius:50%;background:#27AE60;display:inline-block;"></span>
+            </div>
+            <div class="card-body" style="font-size:12px;">Swiss Alps Trail 4B · Hiking · Strong Signal</div>
+            <div style="margin-top:10px;display:flex;gap:6px;">
+              <span style="background:rgba(39,174,96,0.1);color:#27AE60;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:600;">🟢 Active</span>
+              <span style="background:rgba(39,174,96,0.1);color:#27AE60;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:600;">📶 Strong</span>
+            </div>
+          </div>
+
+          <div class="ai-card">
+            <div class="ai-card-header">
+              <div class="ai-card-icon">✨</div>
+              <span class="ai-card-label">AI INSIGHT</span>
+            </div>
+            <div class="ai-card-body">You're making good time! Expected arrival: <strong>6:15 PM</strong>. Traffic is light on A8 — no delays ahead.</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Progress Bars -->
+      <section class="ds-section">
+        <div class="ds-section-title">5. Progress Bars</div>
+        <div class="ds-section-sub">Used for journey progress, signal strength, battery levels, and completion states.</div>
+        <div class="pb-showcase">
+          <div class="pb-row">
+            <div class="pb-meta"><span class="pb-label">Journey Progress (Blue)</span><span class="pb-pct">67%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:67%;"></div></div>
+          </div>
+          <div class="pb-row">
+            <div class="pb-meta"><span class="pb-label">Success State (Green)</span><span class="pb-pct">92%</span></div>
+            <div class="progress-bar"><div class="progress-fill success" style="width:92%;"></div></div>
+          </div>
+          <div class="pb-row">
+            <div class="pb-meta"><span class="pb-label">Warning State (Yellow)</span><span class="pb-pct">45%</span></div>
+            <div class="progress-bar"><div class="progress-fill warning" style="width:45%;"></div></div>
+          </div>
+          <div class="pb-row">
+            <div class="pb-meta"><span class="pb-label">Danger State (Red)</span><span class="pb-pct">12%</span></div>
+            <div class="progress-bar"><div class="progress-fill danger" style="width:12%;"></div></div>
+          </div>
+          <div class="pb-row">
+            <div class="pb-meta"><span class="pb-label">Battery Level</span><span class="pb-pct">85%</span></div>
+            <div class="progress-bar" style="height:10px;border-radius:5px;"><div class="progress-fill success" style="width:85%;border-radius:5px;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Status Indicators -->
+      <section class="ds-section">
+        <div class="ds-section-title">6. Status Indicators</div>
+        <div class="ds-section-sub">Communicating user, device, and journey states at a glance.</div>
+        <div class="status-showcase">
+
+          <div class="status-group">
+            <div class="status-group-title">Status Dots</div>
+            <div class="status-item-row"><span class="status-dot online"></span> Online / Active</div>
+            <div class="status-item-row"><span class="status-dot warning"></span> Warning / Weak Signal</div>
+            <div class="status-item-row"><span class="status-dot danger"></span> Emergency / Error</div>
+            <div class="status-item-row"><span class="status-dot offline"></span> Offline / Inactive</div>
+          </div>
+
+          <div class="status-group">
+            <div class="status-group-title">Map Pins</div>
+            <div class="status-item-row">
+              <div class="map-pin-wrap"><div class="map-pin" style="background:#27AE60;"></div></div>
+              Current Location
+            </div>
+            <div class="status-item-row">
+              <div class="map-pin-wrap"><div class="map-pin" style="background:#E74C3C;"></div></div>
+              Destination
+            </div>
+            <div class="status-item-row">
+              <div class="map-pin-wrap"><div class="map-pin" style="background:#4A90E2;"></div></div>
+              Family Member
+            </div>
+            <div class="status-item-row">
+              <div class="map-pin-wrap"><div class="map-pin" style="background:#F39C12;"></div></div>
+              Waypoint
+            </div>
+          </div>
+
+          <div class="status-group" style="min-width:260px;">
+            <div class="status-group-title">Badges</div>
+            <div class="badge-row">
+              <span class="badge" style="background:rgba(39,174,96,0.1);border-color:#27AE60;color:#27AE60;">🟢 Active</span>
+              <span class="badge" style="background:rgba(74,144,226,0.1);border-color:#4A90E2;color:#4A90E2;">🔵 Driving</span>
+              <span class="badge" style="background:rgba(243,156,18,0.1);border-color:#F39C12;color:#E67E22;">🟡 Weak Signal</span>
+              <span class="badge" style="background:rgba(231,76,60,0.1);border-color:#E74C3C;color:#E74C3C;">🔴 Emergency</span>
+              <span class="badge" style="background:rgba(127,140,141,0.1);border-color:#7F8C8D;color:#7F8C8D;">⚪ At Home</span>
+              <span class="badge" style="background:rgba(123,104,238,0.1);border-color:#7B68EE;color:#7B68EE;">✨ AI Insight</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 7. Mobile Components -->
+      <section class="ds-section">
+        <div class="ds-section-title">7. Mobile Components</div>
+        <div class="ds-section-sub">Phone-specific UI patterns used in the iPhone-frame mockups.</div>
+        <div class="mobile-comps-grid">
+
+          <!-- Bottom Nav -->
+          <div class="mobile-comp-card">
+            <div class="mobile-comp-label">Bottom Navigation</div>
+            <div class="sample-bottom-nav">
+              <div class="sbn-item active">
+                <div class="sbn-icon">🗺️</div>
+                <div class="sbn-dot"></div>
+                <span>Map</span>
+              </div>
+              <div class="sbn-item">
+                <div class="sbn-icon">🚗</div>
+                <span>Journey</span>
+              </div>
+              <div class="sbn-item">
+                <div class="sbn-icon">👨‍👩‍👧</div>
+                <span>Family</span>
+              </div>
+              <div class="sbn-item">
+                <div class="sbn-icon">👤</div>
+                <span>Profile</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Bar -->
+          <div class="mobile-comp-card">
+            <div class="mobile-comp-label">Status Bar</div>
+            <div class="sample-status-bar">
+              <span>9:42 AM</span>
+              <span style="font-size:11px;letter-spacing:1px;">▂▄▆█</span>
+              <span>📶 🔋87%</span>
+            </div>
+            <div style="margin-top:12px;">
+              <div class="sample-status-bar" style="background:#1a1a1a;color:white;border-color:#333;">
+                <span>11:43 AM</span>
+                <span style="font-size:11px;letter-spacing:1px;">▂▄▆█</span>
+                <span style="color:#4A90E2;">📶 🔋72%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Insight Box -->
+          <div class="mobile-comp-card">
+            <div class="mobile-comp-label">AI Insight Box</div>
+            <div style="background:linear-gradient(135deg,#e8f0fe,#f3e8ff);border:1px solid rgba(74,144,226,0.2);border-radius:12px;padding:12px 14px;display:flex;gap:10px;">
+              <div style="width:28px;height:28px;background:linear-gradient(135deg,#4A90E2,#7B68EE);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:white;">✨</div>
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#4A90E2;margin-bottom:3px;letter-spacing:0.5px;text-transform:uppercase;">AI Insight</div>
+                <div style="font-size:12px;color:#2C3E50;line-height:1.5;">You're making <strong>great progress</strong>. ETA 6:15 PM — traffic clear.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>TrackAI Mockups · <a href="https://github.com/jprime81/trackai-mockups" target="_blank" rel="noopener">GitHub</a> · <a href="index.html">← All Mockups</a></p>
+  </footer>
+
+</body>
+</html>
